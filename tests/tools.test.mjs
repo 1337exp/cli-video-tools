@@ -67,7 +67,28 @@ test('PNG series, single frame, contact sheet',()=>{
   const {video}=inspect(out('-sheet.jpg'))
   assert.deepEqual([video.width,video.height],[1556,884])
 })
-test('previous standalone tools and batch failure handling',()=>{
+test('launcher groups, documentation and CLI routing',()=>{
+  const root=fileURLToPath(new URL('../',import.meta.url))
+  const bin=join(root,'bin')
+  const names=readdirSync(bin).filter(name=>name.endsWith('.cmd'))
+  assert.equal(names.length,13)
+  const docs=['README.md','README.ru.md'].map(name=>readFileSync(join(root,name),'utf8'))
+  for (const name of names) {
+    const launcher=readFileSync(join(bin,name),'utf8')
+    const command=launcher.match(/video\.mjs" (\S+)/)?.[1]
+    assert.ok(command,name)
+    const prefix=command==='shorts'?'Shorts-':command==='remux'?'Remux-':'Video-'
+    assert.ok(name.startsWith(prefix),name)
+    for (const doc of docs) assert.ok(doc.includes(name),name)
+  }
+})
+test('planning does not create media files',()=>{
+  const before=readdirSync(dir)
+  assert.match(run('shorts','--plan','--fit',source),/1080×608/)
+  assert.match(run('remux','--plan','--mkv',source),/\.mkv/)
+  assert.deepEqual(readdirSync(dir),before)
+})
+test('shorts, remux and batch failure handling',()=>{
   run('shorts','--draft',source)
   assert.equal(inspect(out('-shorts-draft.mp4')).video.height,640)
   run('remux','--mkv',source)

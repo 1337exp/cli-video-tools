@@ -1,3 +1,5 @@
+import {shorts} from './shorts.mjs'
+import {remux} from './remux.mjs'
 import {existsSync, mkdirSync, readdirSync, statSync, unlinkSync, writeFileSync} from 'node:fs'
 import {join as pathJoin} from 'node:path'
 import {ff, inspect, number, seconds, container, requireDuration, publish} from './media.mjs'
@@ -141,4 +143,4 @@ function sheet(file) {
   })
 }
 
-export const operations={'extract-audio':extract,mute,cut,join,compress,frames,'contact-sheet':sheet}
+export const operations={shorts,remux,'extract-audio':extract,mute,cut,join,compress,frames,'contact-sheet':sheet}

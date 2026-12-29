@@ -2,7 +2,7 @@
 
 **English** · [Русский](README.ru.md)
 
-Nine tools for local video files. On Windows, open [bin](bin) and drop files onto a `.cmd` launcher. Copy the **entire folder** to move the toolbox to another machine. [shorts-maker](shorts-maker/README.md) and [ts2mp4](ts2mp4/README.md) also work on their own.
+Nine tools for local video files. On Windows, open [bin](bin) and drop files onto a `.cmd` launcher. Copy the **entire folder** to move the toolbox to another machine.
 
 ## Setup
 
@@ -17,18 +17,26 @@ node video.mjs --help
 
 ## Quick start
 
+The [bin](bin) launchers are grouped by name. Code lives in [src](src), checks in [tests](tests). Use [video.mjs](video.mjs) for terminal commands.
+
+- **Shorts-** makes portrait videos. Center crops to the middle (1080×900 from 16:9). Fit keeps the full width. Both export 1080×1920. Draft previews Center at 360×640. Combine both flags below to preview Fit. Blur increases toward the edges with fixed framing. The first audio track is used, AAC is copied, and frame rate is normalized from timestamps.
+- **Remux-** changes containers without transcoding. Try MKV if MP4 rejects a codec. Each input becomes one output. Use Video-Join to combine segments.
+- **Video-** handles general video tasks without converting to Shorts.
+
+Shorts and Remux accept `--plan` to print settings and file names without writing.
+
 | File in bin | Action |
 |---|---|
-| Shorts.cmd, Fit.cmd, Draft.cmd | Soft-edged 9:16 video with a centered crop, full width or 360×640 preview |
-| ToMP4.cmd, ToMKV.cmd | Change containers by copying video and audio streams |
-| ExtractAudio.cmd | Extract the first audio track in its original codec |
-| Mute.cmd | Remove audio and copy video |
-| Cut.cmd | Prompt for the start and end, then cut quickly using keyframes |
-| CutExact.cmd | Cut precisely by re-encoding to H.264 and AAC |
-| Join.cmd | Concatenate compatible files in argument order without re-encoding |
-| Compress.cmd | Prompt for a size limit in MB, encode in two passes and check the size |
-| Frames.cmd | Save PNGs at intervals in seconds, one frame (`@3.5`) or all frames (`all`) |
-| ContactSheet.cmd | Make a 4×4 JPEG with 16 samples across the video |
+| Shorts-Center.cmd, Shorts-Fit.cmd, Shorts-Draft.cmd | Soft-edged 9:16 video with a centered crop, full width or 360×640 preview |
+| Remux-ToMP4.cmd, Remux-ToMKV.cmd | Change containers by copying video and audio streams |
+| Video-ExtractAudio.cmd | Extract the first audio track in its original codec |
+| Video-Mute.cmd | Remove audio and copy video |
+| Video-Cut.cmd | Prompt for the start and end, then cut quickly using keyframes |
+| Video-CutExact.cmd | Cut precisely by re-encoding to H.264 and AAC |
+| Video-Join.cmd | Concatenate compatible files in argument order without re-encoding |
+| Video-Compress.cmd | Prompt for a size limit in MB, encode in two passes and check the size |
+| Video-Frames.cmd | Save PNGs at intervals in seconds, one frame (`@3.5`) or all frames (`all`) |
+| Video-ContactSheet.cmd | Make a 4×4 JPEG with 16 samples across the video |
 
 Results appear beside the source with a numeric suffix if the name is taken. Join writes beside the first file. Explorer may pass files in an unexpected order, so list them in a terminal when order matters. Other commands process each input separately. Failures return exit code 1.
 
